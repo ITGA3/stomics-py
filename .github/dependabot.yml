@@ -1,0 +1,39 @@
+version: 2
+
+# This repo had no Dependabot configuration, so nothing here was ever updated automatically.
+# PRs raised here are merged by ITGA3/dependabot-orchestrator once CI passes. It runs no
+# tests of its own; CI is the gate.
+#
+# Version updates target `main`. The rest of the stomics* family targets `dev`, but this is a
+# client library with no dev branch and no environments: main is where every change lands,
+# and release.yml tags a release only when the version in pyproject.toml changes. A
+# dependency bump never changes the version, so merging one never publishes a release.
+#
+# pip uses increase-if-necessary. The dependencies in pyproject.toml are lower bounds
+# (requests>=2.28.0 and so on), and a library should not raise its users' floors just because
+# a newer release exists. Dependabot opens a pip PR only when a new release falls outside a
+# declared range.
+#
+# Minor and patch updates are grouped into one PR per ecosystem. Majors stay separate so a
+# breaking change is reviewed on its own.
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    target-branch: main
+    versioning-strategy: increase-if-necessary
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      python-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    target-branch: main
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
